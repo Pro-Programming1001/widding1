@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>دعوة زفاف أسامة وطيبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital@0;1&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ivory:#fbf6ec;--ivory-deep:#f2e8d4;--red:#7d1024;--red-deep:#4f0a17;--black:#1c1512;--gold:#c39a3d;--gold-light:#f2dc9f;--gold-deep:#8a6a1f;--muted:#5e5042}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+html,body{margin:0;padding:0;height:100%;background:var(--ivory);color:var(--black);font-family:'Tajawal',sans-serif;overflow:hidden}
+.stage{height:100dvh;width:100%;position:relative}
+.envelope-scene{position:fixed;inset:0;z-index:5;cursor:pointer;perspective:1200px;transition:opacity .8s ease .55s,transform .8s ease .55s}
+.envelope-scene.fading{opacity:0;transform:scale(1.04);pointer-events:none}
+.envelope-texture{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(125,16,36,.05),transparent 55%),var(--ivory);overflow:hidden}
+.envelope-texture svg.pattern{position:absolute;inset:-5%;width:110%;height:110%;opacity:.16;color:var(--gold-deep)}
+.envelope-texture::after{content:"";position:absolute;inset:14px;border:1.5px solid var(--gold);pointer-events:none}
+.envelope-texture::before{content:"";position:absolute;inset:20px;border:1px solid rgba(195,154,61,.5);pointer-events:none}
+.envelope-copy{position:absolute;left:50%;top:58%;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:10px;width:86%;max-width:340px;z-index:3}
+.eyebrow{font-size:14px;color:var(--red);font-weight:500}
+.invited{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,9vw,42px);line-height:1.3;background:linear-gradient(100deg,var(--gold-deep) 0%,var(--gold-light) 30%,var(--gold-deep) 55%,var(--gold-light) 80%,var(--gold-deep) 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+.names{font-family:'Amiri',serif;font-size:18px;color:var(--black)}
+@keyframes shimmer{to{background-position:-250% center}}
+.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 32px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:3}
+.hint .txt{font-size:14px;color:var(--muted)}
+.hint svg{width:18px;height:18px;color:var(--gold-deep);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
+.flap{position:absolute;top:0;left:0;width:100%;height:46%;background:linear-gradient(165deg,var(--ivory),var(--ivory-deep));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1.15s cubic-bezier(.6,-.05,.28,1.1);z-index:2}
+.flap svg.pattern{position:absolute;inset:-30% -5%;width:110%;height:170%;opacity:.16;color:var(--gold-deep)}
+.envelope-scene.open .flap{transform:rotateX(178deg)}
+.seal-ring{position:absolute;left:50%;top:46%;width:120px;height:120px;transform:translate(-50%,-50%);color:var(--gold);opacity:.55;animation:spin 16s linear infinite;z-index:3;transition:opacity .4s}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spin-plain{to{transform:rotate(360deg)}}
+.envelope-scene.open .seal-ring{opacity:0}
+.seal{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 28%,var(--red),var(--red-deep) 74%);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(79,10,23,.5),inset 0 0 0 1.5px rgba(255,255,255,.15),inset 0 -6px 10px rgba(0,0,0,.25);z-index:4;transition:transform .5s ease,opacity .5s ease;animation:pulse 2.6s ease-in-out infinite}
+.seal svg{width:46px;height:46px;color:var(--gold-light)}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 0 rgba(125,16,36,0))}50%{filter:drop-shadow(0 0 10px rgba(125,16,36,.35))}}
+.envelope-scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(35deg)}
+.card-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;transition:opacity .9s ease .5s,transform .9s cubic-bezier(.2,.8,.2,1) .5s;z-index:1;padding:14px}
+.card-wrap.show{opacity:1;transform:none;pointer-events:auto}
+.card{width:min(90vw,380px);max-height:92dvh;overflow-y:auto;background:var(--ivory);border:1.5px solid var(--gold);border-radius:4px;box-shadow:0 32px 60px -20px rgba(28,21,18,.4);padding:clamp(22px,6vw,34px) clamp(18px,5.5vw,30px);position:relative;text-align:center;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.ornament{width:56px;height:auto;margin:0 auto 10px;color:var(--gold);display:block}
+.ornament.bottom{margin:14px auto 0;transform:rotate(180deg)}
+.kicker{font-size:14px;color:var(--red);font-weight:500;margin-bottom:10px}
+.invite-title{font-family:'Amiri',serif;font-size:16px;color:var(--muted);margin-bottom:4px}
+.couple-names{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,8.5vw,40px);line-height:1.5;margin:6px 0 2px;background:linear-gradient(100deg,var(--gold-deep) 0%,var(--gold-light) 25%,var(--red) 50%,var(--gold-light) 75%,var(--gold-deep) 100%);background-size:280% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+.couple-names .amp{display:block;font-size:.5em}
+.divider{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0;color:var(--gold)}
+.divider::before,.divider::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(195,154,61,.6))}
+.divider::after{background:linear-gradient(90deg,rgba(195,154,61,.6),transparent)}
+.divider svg{width:13px;height:13px;animation:spin-plain 6s linear infinite}
+.invite-text{font-size:15px;line-height:1.95;max-width:32ch;margin:0 auto 16px}
+.countdown{display:flex;justify-content:center;gap:8px;margin:18px 0 20px}
+.unit{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:10px 4px;background:rgba(195,154,61,.06);border:1px solid rgba(195,154,61,.45);border-radius:6px}
+.num{font-family:'Aref Ruqaa',serif;font-size:26px;color:var(--red);line-height:1.1;font-variant-numeric:tabular-nums}
+.lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.details{display:flex;flex-direction:column;gap:8px;margin:16px 0 6px;font-size:15px}
+.row{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.label{color:var(--red);font-weight:700;min-width:54px}
+.actions{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px}
+.btn{display:block;padding:11px 14px;border-radius:6px;font:500 14.5px 'Tajawal',sans-serif;text-decoration:none;border:1px solid var(--gold);color:var(--red);background:transparent;cursor:pointer}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn:focus-visible,.envelope-scene:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.rsvp-note{margin-top:14px;font-size:13px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.gallery-item{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;border:1px solid rgba(195,154,61,.5);background:var(--ivory-deep)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gold-deep);background:repeating-linear-gradient(135deg,rgba(195,154,61,.06) 0 10px,transparent 10px 20px);border:1px dashed rgba(195,154,61,.6)}
+.ph svg{width:26px;height:26px;opacity:.7}
+.ph span{font-size:12px;color:var(--muted)}
+.signature-line{margin-top:18px;font-family:'Aref Ruqaa',serif;font-size:18px;color:var(--red)}
+@media (max-height:640px){.envelope-copy{top:56%}.card{padding:16px}.ornament{width:42px;margin-bottom:6px}.invite-text{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="card-wrap" id="cardWrap"><div class="card">
+  <svg class="ornament" viewBox="0 0 100 40" fill="none"><path d="M50 20C40 5 20 5 5 20C20 20 30 10 50 20C70 10 80 20 95 20C80 5 60 5 50 20Z" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="20" r="2.5" fill="currentColor"/></svg>
+  <div class="kicker">وليمة عرس</div>
+  <div class="invite-title">بسم الله الرحمن الرحيم</div>
+  <div class="couple-names">أسامة<span class="amp">و</span>طيبة</div>
+  <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z"/></svg></div>
+  <p class="invite-text">يتشرف أسامة وعائلته بدعوتكم لمشاركتهم أجمل لحظات الفرح بمناسبة زفافه على شريكة عمره طيبة</p>
+
+  <div class="countdown" aria-live="off">
+    <div class="unit"><span class="num" id="cd-days">00</span><span class="lbl">يوم</span></div>
+    <div class="unit"><span class="num" id="cd-hours">00</span><span class="lbl">ساعة</span></div>
+    <div class="unit"><span class="num" id="cd-mins">00</span><span class="lbl">دقيقة</span></div>
+    <div class="unit"><span class="num" id="cd-secs">00</span><span class="lbl">ثانية</span></div>
+  </div>
+
+  <div class="details">
+    <div class="row"><span class="label">التاريخ</span><span>الاثنين 1 فيفري 2027</span></div>
+    <div class="row"><span class="label">الساعة</span><span>السادسة مساءً</span></div>
+    <div class="row"><span class="label">المكان</span><span>ولاية تيارت</span></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Tiaret%2C+Algeria" target="_blank" rel="noopener">📍 افتح الخريطة</a>
+    <a class="btn primary" id="waBtn" href="#" target="_blank" rel="noopener">تأكيد الحضور عبر واتساب</a>
+    <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener">أضف إلى التقويم</a>
+  </div>
+  <p class="rsvp-note">يسعدنا حضوركم بيننا</p>
+
+  <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z"/></svg></div>
+
+  <div class="gallery" id="gallery"></div>
+  <div class="signature-line">بحضوركم تكتمل فرحتنا</div>
+  <svg class="ornament bottom" viewBox="0 0 100 40" fill="none"><path d="M50 20C40 5 20 5 5 20C20 20 30 10 50 20C70 10 80 20 95 20C80 5 60 5 50 20Z" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="20" r="2.5" fill="currentColor"/></svg>
+</div></div>
+
+<div class="envelope-scene" id="envelope" role="button" tabindex="0" aria-label="المس لفتح الدعوة">
+  <div class="envelope-texture">
+    <svg class="pattern" viewBox="0 0 200 200"><defs><pattern id="damask" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1.2" fill="currentColor"/><path d="M25 8C33 8 33 20 25 20C17 20 17 8 25 8Z" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M8 25C8 17 20 17 20 25C20 33 8 33 8 25Z" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M42 25C42 17 30 17 30 25C30 33 42 33 42 25Z" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M25 42C33 42 33 30 25 30C17 30 17 42 25 42Z" fill="none" stroke="currentColor" stroke-width=".5"/></pattern></defs><rect width="200" height="200" fill="url(#damask)"/></svg>
+  </div>
+  <div class="flap"><svg class="pattern" viewBox="0 0 200 200"><rect width="200" height="200" fill="url(#damask)"/></svg></div>
+  <svg class="seal-ring" viewBox="-60 -60 120 120" fill="none"><circle r="56" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/><circle r="48" stroke="currentColor" stroke-width=".5"/></svg>
+  <div class="seal"><svg viewBox="0 0 60 60"><text x="30" y="26" text-anchor="middle" font-family="'Aref Ruqaa',serif" font-size="22" fill="currentColor">أ</text><text x="30" y="48" text-anchor="middle" font-family="'Aref Ruqaa',serif" font-size="22" fill="currentColor">ط</text></svg></div>
+  <div class="envelope-copy"><div class="eyebrow">دعوة زفاف</div><div class="invited">أنتم مدعوون</div><div class="names">أسامة و طيبة</div></div>
+  <div class="hint"><div class="txt">المس للفتح</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9L12 15L18 9"/></svg></div>
+</div>
+</div>
+
+<script>
+const envelope=document.getElementById('envelope'),cardWrap=document.getElementById('cardWrap'),seal=envelope.querySelector('.seal');
+let opened=false;
+function openInvitation(){
+  if(opened)return; opened=true;
+  seal.style.animation='none'; seal.style.transition='transform .18s ease';
+  let n=0;
+  const t=setInterval(()=>{
+    n++; seal.style.transform=`translate(-50%,-50%) rotate(${n%2?3:-3}deg)`;
+    if(n>=4){
+      clearInterval(t);
+      seal.style.transform=''; seal.style.transition='';
+      envelope.classList.add('open'); cardWrap.classList.add('show');
+      setTimeout(()=>envelope.classList.add('fading'),300);
+      setTimeout(()=>{envelope.style.display='none'},1800);
+    }
+  },70);
+}
+envelope.addEventListener('click',openInvitation);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation()}});
+
+// Countdown: 1 Feb 2027, 18:00 (Algeria, UTC+1)
+const weddingDate=new Date('2027-02-01T18:00:00+01:00');
+const ids=['days','hours','mins','secs'].map(k=>document.getElementById('cd-'+k));
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let d=Math.max(0,weddingDate-new Date());
+  const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+  ids.forEach((el,i)=>el.textContent=pad(v[i]));
+}
+tick(); setInterval(tick,1000);
+
+// WhatsApp RSVP: put the number here in international format without + (e.g. 213555123456)
+const WA_NUMBER='';
+const msg=encodeURIComponent('السلام عليكم، أؤكد حضوري لزفاف أسامة وطيبة يوم 1 فيفري 2027 إن شاء الله.');
+document.getElementById('waBtn').href=WA_NUMBER?`https://wa.me/${WA_NUMBER}?text=${msg}`:`https://wa.me/?text=${msg}`;
+
+// Add to calendar (Google Calendar), 18:00-21:00 Algeria = 17:00-20:00 UTC
+document.getElementById('calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زفاف أسامة وطيبة')+'&dates=20270201T170000Z/20270201T200000Z&location='+encodeURIComponent('تيارت، الجزائر');
+
+// Gallery with fallback placeholders
+const g=document.getElementById('gallery');
+for(let i=1;i<=4;i++){
+  const d=document.createElement('div');d.className='gallery-item';
+  d.innerHTML=`<img src="${i}.jpg" alt="صورة ${i}"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-5 5-3-3-5 5"/></svg><span>صورة ${i}</span></div>`;
+  const img=d.querySelector('img');
+  img.onerror=()=>{img.style.display='none';d.querySelector('.ph').style.display='flex'};
+  g.appendChild(d);
+}
+</script>
+</body>
+</html>
